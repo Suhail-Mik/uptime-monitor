@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16
+    env_file: .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "127.0.0.1:5432:5432"
+    restart: unless-stopped
+
+  probe:
+    build: ./probe
+    env_file: .env
+    environment:
+      DB_HOST: db
+      CHECK_INTERVAL: "30"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  pgdata:
