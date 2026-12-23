@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: probe
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: probe
+  template:
+    metadata:
+      labels:
+        app: probe
+    spec:
+      containers:
+        - name: probe
+          image: uptime-probe:0.1
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: db-credentials
+          env:
+            - name: DB_HOST
+              value: db
+            - name: CHECK_INTERVAL
+              value: "30"
