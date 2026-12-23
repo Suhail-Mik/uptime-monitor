@@ -25,7 +25,7 @@ A small service health monitoring platform I built to learn Linux, Docker, Kuber
 The manifests in `k8s/` run everything in a `monitoring` namespace on a local kind cluster, using a Secret for credentials, ConfigMaps for the schema and data source, and PersistentVolumeClaims for data.
 
 ## Roadmap
-- [ ] GitHub Actions pipeline to build and push the probe image
+- [x] GitHub Actions pipeline to build and push the probe image
 - [ ] Deploy to AWS EC2 (own VPC, subnet and security group)
 - [ ] Jenkins pipeline
 - [ ] Terraform for the AWS setup
