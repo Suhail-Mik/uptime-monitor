@@ -32,7 +32,7 @@ def elapsed_ms(start):
 
 
 def run_check(check_type, address, port):
-    """Return (success, latency_ms, status_code, error)."""
+    """Return (success, latency_ms, status_code, error). Checked by the pipeline."""
     start = time.perf_counter()
     try:
         if check_type == "http":
