@@ -2,7 +2,7 @@
 
 A small service-monitoring platform I built to learn Linux, Docker, Kubernetes, PostgreSQL, CI/CD and Azure. A Python probe checks a few public services every 30 seconds, stores the results in PostgreSQL, and Grafana shows uptime and latency.
 
-![Grafana dashboard](docs/SCREENSHOT-NAME.png)
+![Grafana dashboard](grafana-dashboard.png)
 
 ## What it does
 - Checks Google and GitHub over HTTP, and Cloudflare DNS (1.1.1.1:53) over TCP
