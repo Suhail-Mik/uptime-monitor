@@ -10,7 +10,7 @@ services:
     restart: unless-stopped
 
   probe:
-    build: ./probe
+    image: suhailmik/uptime-probe:latest
     env_file: .env
     environment:
       DB_HOST: db
