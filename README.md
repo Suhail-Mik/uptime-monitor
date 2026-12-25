@@ -26,6 +26,6 @@ The manifests in `k8s/` run everything in a `monitoring` namespace on a local ki
 
 ## Roadmap
 - [x] GitHub Actions pipeline to build and push the probe image
-- [ ] Deploy to AWS EC2 (own VPC, subnet and security group)
+- [x] Deploy to an Azure VM (own VNet, subnet and network security group) with Docker Compose
 - [ ] Jenkins pipeline
 - [ ] Terraform for the AWS setup
